@@ -134,6 +134,8 @@ st.download_button(
 
 st.success("Aplicación finalizada.").
 
+archivo limpio
+
 lo utilice por que no sabia que continuaba despues de  st.dataframe(df.head())
 
 *-- cree la carpeta de limieza_datos.py agragando la informacion del raw de la data_prueba.py
