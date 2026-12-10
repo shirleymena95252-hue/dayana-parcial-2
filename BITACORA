@@ -145,3 +145,5 @@ lo utilice por que no sabia que continuaba despues de  st.dataframe(df.head())
 ejecute el limpieza_datos.py en la terminal usando el codigo streamlit run limpieza_datos.py
 y le pregunte a la ia como se hacia un ensayo y me esplico que habia que incluir import matplotlib.pyplot as plt y pegar la informacion del la carpeta limpieza_datos.py
 
+el analisis.py o main.py no logre terminarlo 
+
