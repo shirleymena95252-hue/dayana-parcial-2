@@ -1,8 +1,139 @@
 1. C0
 
 CREE UNA README.
-una bitacora 
+una bitacora,
 Y cree una data_prueba.CSV agregandole la informacion ya recibida en el documento sin ningun cambio.
 
 
 2. C1
+*uso de la IA 
+prengunta: explícame que le falta a mi limpieza_datos.py para estar completas
+respuesta de la IA:
+*a). Lo que ya tienes
+
+Tu código actual realiza estas funciones:
+Código
+Función
+import pandas as pd
+Importa Pandas para trabajar con datos.
+import streamlit as st
+Importa Streamlit para crear la aplicación.
+st.title()
+Coloca el título de la aplicación.
+st.write()
+Muestra una descripción.
+pd.read_csv(ruta)
+Lee el archivo CSV.
+print(df.head())
+Muestra las primeras filas en la consola.
+st.dataframe(df.head())
+Muestra las primeras filas en Streamlit.
+*b). Lo que te falta para completar el proyecto
+
+Te recomiendo agregar estas funcionalidades:
+Exploración de datos: mostrar la cantidad de filas y columnas.
+Información general: identificar los tipos de datos de cada columna.
+Valores nulos: detectar si existen datos vacíos.
+Datos duplicados: identificar y eliminar registros repetidos.
+Limpieza de datos: corregir o eliminar valores nulos según corresponda.
+Estadísticas descriptivas: mostrar promedios, mínimos, máximos y otros datos.
+Visualización: agregar gráficos para analizar los datos.
+Descarga: permitir descargar el archivo CSV limpio.
+
+
+import pandas as pd
+import streamlit as st
+
+# Título de la aplicación
+st.title("Limpieza de datos")
+
+st.write(
+    "Esta aplicación permite limpiar y analizar datos "
+    "de un archivo CSV."
+)
+
+# Ruta del archivo CSV
+ruta = "https://raw.githubusercontent.com/shirleymena95252-hue/dayana-parcial-2/refs/heads/main/dataset.csv"
+
+# Leer archivo CSV
+df = pd.read_csv(ruta)
+
+# 1. Mostrar los datos originales
+st.header("Datos originales")
+st.dataframe(df.head())
+
+# 2. Información general
+st.header("Información general")
+
+st.write("Cantidad de filas:", df.shape[0])
+st.write("Cantidad de columnas:", df.shape[1])
+
+st.subheader("Tipos de datos")
+st.write(df.dtypes)
+
+# 3. Identificar valores nulos
+st.header("Valores nulos")
+
+st.write(df.isnull().sum())
+
+# 4. Identificar datos duplicados
+st.header("Datos duplicados")
+
+duplicados = df.duplicated().sum()
+
+st.write("Cantidad de datos duplicados:", duplicados)
+
+# 5. Limpiar los datos
+st.header("Proceso de limpieza")
+
+df = df.drop_duplicates()
+df = df.dropna()
+
+st.success("Los datos han sido limpiados correctamente.")
+
+# 6. Mostrar los datos limpios
+st.header("Datos limpios")
+
+st.dataframe(df)
+
+# 7. Estadísticas descriptivas
+st.header("Estadísticas descriptivas")
+
+st.write(df.describe())
+
+# 8. Visualización de datos
+st.header("Gráficos")
+
+columnas_numericas = df.select_dtypes(
+    include="number"
+).columns
+
+if len(columnas_numericas) > 0:
+
+    columna = st.selectbox(
+        "Selecciona una columna para visualizar:",
+        columnas_numericas
+    )
+
+    st.bar_chart(df[columna])
+
+else:
+    st.warning("No hay columnas numéricas para graficar.")
+
+# 9. Descargar archivo limpio
+st.header("Descargar datos limpios")
+
+csv = df.to_csv(index=False).encode("utf-8")
+
+st.download_button(
+    label="Descargar archivo CSV limpio",
+    data=csv,
+    file_name="datos_limpios.csv",
+    mime="text/csv"
+)
+
+st.success("Aplicación finalizada.").
+
+lo utilice por que no sabia que continuaba despues de  st.dataframe(df.head())
+
+*-- cree la carpeta de limieza_datos.py agragando la informacion del raw de la data_prueba.py
